@@ -135,6 +135,12 @@ class ApiTest {
     }
 
     @Test
+    void valorRespondidoEOMesmoQueFoiGravado() throws Exception {
+        enviar(entrar("master"), post("/api/produtos"), "{\"nome\":\"Centavos\",\"valor\":1.005}")
+                .andExpect(jsonPath("$.valor").value(1.01));
+    }
+
+    @Test
     void perfilAlteradoDerrubaASessaoAberta() throws Exception {
         MockHttpSession master = entrar("master");
         MockHttpSession atendente = entrar("atendente");

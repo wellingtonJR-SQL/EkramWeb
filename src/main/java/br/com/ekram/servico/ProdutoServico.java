@@ -2,6 +2,7 @@ package br.com.ekram.servico;
 
 import br.com.ekram.excecao.NaoEncontradoException;
 import br.com.ekram.excecao.RegraNegocioException;
+import java.math.RoundingMode;
 import java.util.List;
 import java.util.Optional;
 import br.com.ekram.model.Produto;
@@ -72,6 +73,7 @@ public class ProdutoServico {
         if (p.getIdFornecedor() != null && p.getIdFornecedor() <= 0) {
             p.setIdFornecedor(null);
         }
+        p.setValor(p.getValor().setScale(2, RoundingMode.HALF_UP)); // como o banco grava
         validador.validar(p);
         if (p.possuiFornecedor() && fornecedorRepositorio.buscarPorId(p.getIdFornecedor()).isEmpty()) {
             throw new RegraNegocioException("Fornecedor " + p.getIdFornecedor() + " não existe.");
