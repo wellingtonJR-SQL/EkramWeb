@@ -126,6 +126,15 @@ class ApiTest {
     }
 
     @Test
+    void valorEMedidasAcimaDoLimiteSaoExplicados() throws Exception {
+        MockHttpSession sessao = entrar("master");
+        enviar(sessao, post("/api/produtos"), "{\"nome\":\"Caro\",\"valor\":1000000000,\"pesoBruto\":1000000}")
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.erros[0].mensagem").value("O valor máximo é R$ 999.999.999,99."))
+                .andExpect(jsonPath("$.erros[1].mensagem").value("Pesos e dimensões vão até 999.999,999."));
+    }
+
+    @Test
     void perfilAlteradoDerrubaASessaoAberta() throws Exception {
         MockHttpSession master = entrar("master");
         MockHttpSession atendente = entrar("atendente");

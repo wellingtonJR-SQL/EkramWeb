@@ -140,9 +140,14 @@ const Validadores = {
     if (p.valor < 0) {
       erros.push({ campo: 'valor', mensagem: 'Valor não pode ser negativo.' });
     }
+    if (p.valor > 999999999.99) {
+      erros.push({ campo: 'valor', mensagem: 'O valor máximo é R$ 999.999.999,99.' });
+    }
     for (const campo of ['pesoBruto', 'pesoLiquido', 'largura', 'altura']) {
       if (p[campo] < 0) {
         erros.push({ campo, mensagem: 'Pesos e dimensões não podem ser negativos.' });
+      } else if (p[campo] > 999999.999) {
+        erros.push({ campo, mensagem: 'Pesos e dimensões vão até 999.999,999.' });
       }
     }
     if (p.pesoLiquido > p.pesoBruto && p.pesoBruto > 0) {
