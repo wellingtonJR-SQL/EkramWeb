@@ -21,8 +21,15 @@ aoIniciar(async () => {
   const formularioUsuario = new Formulario(janelaUsuario.querySelector('form'), {
     servico: Servicos.usuarios,
     aoSalvar(usuario) {
+      const trocouASenha = janelaUsuario.querySelector('[name=senha]').value !== '';
       janelaUsuario.close();
       if (usuario.id === conectado.id) {
+        if (trocouASenha || usuario.perfil !== conectado.perfil) {
+          // o servidor encerra a sessão: avisa o motivo na tela de entrada
+          sessionStorage.setItem('ekram.entrada', trocouASenha
+            ? 'Senha alterada. Entre de novo com a nova senha.'
+            : 'Perfil alterado. Entre de novo.');
+        }
         location.reload(); // o nome ou o perfil de quem está conectado pode ter mudado
         return;
       }

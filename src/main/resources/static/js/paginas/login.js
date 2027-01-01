@@ -59,4 +59,12 @@ async function prepararEntrada() {
   }
 }
 
+const notaEntrada = sessionStorage.getItem('ekram.entrada');
+if (notaEntrada) {
+  sessionStorage.removeItem('ekram.entrada');
+  const nota = document.getElementById('nota-entrada');
+  nota.textContent = notaEntrada;
+  nota.hidden = false;
+}
+
 prepararEntrada().catch(erro => mostrarErroLogin(erro.message, formLogin.elements.login));
