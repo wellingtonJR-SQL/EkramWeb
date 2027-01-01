@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-acesso="conectado">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acesso negado | EKRAM Web</title>
+  <meta name="description" content="Página não liberada para o perfil do usuário.">
+  <link rel="icon" href="img/icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/paginas.css">
+  <!-- comunicação com o servidor e usuário conectado -->
+  <script src="js/util.js"></script>
+  <script src="js/dados.js"></script>
+  <script src="js/sessao.js"></script>
+</head>
+<body data-modulo="negado">
+  <a class="pular" href="#conteudo">Ir para o conteúdo</a>
+
+  <header class="topo">
+    <div class="topo-linha largura">
+      <a class="marca" href="painel.html"><img src="img/icone.svg" alt="" width="28" height="28"> EKRAM</a>
+      <button class="botao-menu" id="botao-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <div class="topo-usuario">
+        <span><strong data-usuario="nome"></strong> <span data-usuario="perfil"></span></span>
+        <button class="botao-sair" id="botao-sair" type="button">Sair</button>
+      </div>
+    </div>
+    <nav class="menu largura" id="menu" aria-label="Menu principal">
+      <ul>
+        <li><a class="aba aba--painel" href="painel.html">Painel</a></li>
+        <li data-permissao="clientes"><a class="aba aba--clientes" href="clientes.html">Clientes</a></li>
+        <li data-permissao="fornecedores"><a class="aba aba--fornecedores" href="fornecedores.html">Fornecedores</a></li>
+        <li data-permissao="produtos"><a class="aba aba--produtos" href="produtos.html">Produtos</a></li>
+        <li data-permissao="reposicao"><a class="aba aba--reposicao" href="reposicao.html">Reposição</a></li>
+        <li data-permissao="relatorio"><a class="aba aba--relatorio" href="relatorio.html">Relatório</a></li>
+        <li data-permissao="usuarios"><a class="aba aba--usuarios" href="usuarios.html">Usuários</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="faixa">
+    <div class="faixa-linha largura">
+      <h1>Acesso negado</h1>
+    </div>
+  </div>
+
+  <main class="largura" id="conteudo">
+    <div class="vazio">
+      <p>Seu perfil (<strong data-usuario="perfil"></strong>) não tem acesso a esta página. Se precisar dela, peça a um usuário Master ou Gerente.</p>
+      <a class="botao" href="painel.html">Voltar ao painel</a>
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <p class="largura">EKRAM Web. Projeto Integrador Senac, Wellington de Jesus Ribeiro.</p>
+  </footer>
+
+  <div class="avisos" id="avisos" role="status"></div>
+
+  <script src="js/validacao.js"></script>
+  <script src="js/servicos.js"></script>
+  <script src="js/interface.js"></script>
+</body>
+</html>

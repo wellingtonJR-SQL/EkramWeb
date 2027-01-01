@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-acesso="fornecedores">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fornecedores | EKRAM Web</title>
+  <meta name="description" content="Lista de fornecedores cadastrados.">
+  <link rel="icon" href="img/icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/paginas.css">
+  <!-- comunicação com o servidor e usuário conectado -->
+  <script src="js/util.js"></script>
+  <script src="js/dados.js"></script>
+  <script src="js/sessao.js"></script>
+</head>
+<body data-modulo="fornecedores">
+  <a class="pular" href="#conteudo">Ir para o conteúdo</a>
+
+  <header class="topo">
+    <div class="topo-linha largura">
+      <a class="marca" href="painel.html"><img src="img/icone.svg" alt="" width="28" height="28"> EKRAM</a>
+      <button class="botao-menu" id="botao-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <div class="topo-usuario">
+        <span><strong data-usuario="nome"></strong> <span data-usuario="perfil"></span></span>
+        <button class="botao-sair" id="botao-sair" type="button">Sair</button>
+      </div>
+    </div>
+    <nav class="menu largura" id="menu" aria-label="Menu principal">
+      <ul>
+        <li><a class="aba aba--painel" href="painel.html">Painel</a></li>
+        <li data-permissao="clientes"><a class="aba aba--clientes" href="clientes.html">Clientes</a></li>
+        <li data-permissao="fornecedores"><a class="aba aba--fornecedores" href="fornecedores.html" aria-current="page">Fornecedores</a></li>
+        <li data-permissao="produtos"><a class="aba aba--produtos" href="produtos.html">Produtos</a></li>
+        <li data-permissao="reposicao"><a class="aba aba--reposicao" href="reposicao.html">Reposição</a></li>
+        <li data-permissao="relatorio"><a class="aba aba--relatorio" href="relatorio.html">Relatório</a></li>
+        <li data-permissao="usuarios"><a class="aba aba--usuarios" href="usuarios.html">Usuários</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="faixa">
+    <div class="faixa-linha largura">
+      <h1>Fornecedores</h1>
+      <a class="botao botao--faixa" href="fornecedor-form.html">Cadastrar fornecedor</a>
+    </div>
+  </div>
+
+  <main class="largura" id="conteudo">
+    <div class="filtros">
+      <div class="campo campo-busca">
+        <label for="busca">Buscar</label>
+        <input id="busca" type="search" placeholder="Nome, CNPJ, e-mail ou cidade" autocomplete="off">
+      </div>
+      <p class="contador" id="contador" aria-live="polite"></p>
+    </div>
+
+    <table class="tabela">
+      <thead>
+        <tr>
+          <th scope="col"><button type="button">Razão social</button></th>
+          <th scope="col"><button type="button">CNPJ</button></th>
+          <th scope="col"><button type="button">Telefone</button></th>
+          <th scope="col"><button type="button">E-mail</button></th>
+          <th scope="col"><button type="button">Cidade</button></th>
+          <th scope="col">Ações</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <div class="vazio" id="lista-vazia" hidden>
+      <h2>Nenhum fornecedor cadastrado</h2>
+      <p>Cadastre um fornecedor para depois ligar os produtos a ele.</p>
+      <a class="botao" href="fornecedor-form.html">Cadastrar fornecedor</a>
+    </div>
+    <p class="vazio" id="sem-resultado" hidden>Nada encontrado. Confira a busca e os filtros.</p>
+  </main>
+
+  <footer class="rodape">
+    <p class="largura">EKRAM Web. Projeto Integrador Senac, Wellington de Jesus Ribeiro.</p>
+  </footer>
+
+  <div class="avisos" id="avisos" role="status"></div>
+
+  <script src="js/validacao.js"></script>
+  <script src="js/servicos.js"></script>
+  <script src="js/interface.js"></script>
+  <script src="js/paginas/fornecedores.js"></script>
+</body>
+</html>

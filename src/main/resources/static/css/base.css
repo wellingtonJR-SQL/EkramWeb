@@ -1,0 +1,217 @@
+/* Cores, tipografia e estrutura comum a todas as páginas. */
+
+:root {
+  /* cores dos módulos, herdadas das telas do EKRAM desktop */
+  --marinho: #14285a;
+  --azul: #2564c8;
+  --verde: #0f7a5c;
+  --roxo: #8c3cb4;
+  --amarelo: #f5b800;
+  --ardosia: #3d4b66;
+
+  --texto: #17213a;
+  --texto-suave: #52607a;
+  --linha: #ccd5e5;
+  --fundo: #eff3fa;
+  --papel: #ffffff;
+  --alerta: #b93815;
+  --alerta-fundo: #fdece6;
+
+  /* Bahnschrift é a letra de placas e etiquetas que já vem no Windows */
+  --fonte-titulo: Bahnschrift, "DIN Alternate", "Roboto Condensed", "Segoe UI", sans-serif;
+  --fonte-texto: "Segoe UI", system-ui, Roboto, Arial, sans-serif;
+
+  /* cada página troca estas duas pela cor do seu módulo */
+  --modulo: var(--marinho);
+  --modulo-texto: #ffffff;
+}
+
+[data-modulo="clientes"] { --modulo: var(--azul); }
+[data-modulo="fornecedores"] { --modulo: var(--verde); }
+[data-modulo="produtos"] { --modulo: var(--roxo); }
+[data-modulo="reposicao"] { --modulo: var(--amarelo); --modulo-texto: var(--texto); }
+[data-modulo="relatorio"],
+[data-modulo="usuarios"],
+[data-modulo="negado"] { --modulo: var(--ardosia); }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--fundo);
+  color: var(--texto);
+  font: 1rem/1.5 var(--fonte-texto);
+}
+
+h1, h2, legend {
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+h1, h2, p, ul, dl, dd, fieldset { margin: 0; padding: 0; }
+
+h2 { font-size: 1.25rem; }
+
+ul { list-style: none; }
+
+a { color: var(--azul); }
+
+:focus-visible {
+  outline: 3px solid var(--amarelo);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--texto);
+}
+
+.largura {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+main {
+  flex: 1;
+  padding-block: 28px 56px;
+}
+
+.pular {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 2;
+  padding: 8px 14px;
+  background: var(--papel);
+}
+
+.pular:focus { top: 12px; }
+
+/* Topo: marca, usuário e menu em abas */
+
+.topo {
+  background: var(--marinho);
+  color: #ffffff;
+}
+
+.topo-linha {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-block: 12px;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: auto;
+  color: inherit;
+  font: 700 1.375rem/1 var(--fonte-titulo);
+  text-decoration: none;
+}
+
+.topo-usuario {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: .9375rem;
+}
+
+.topo-usuario [data-usuario="perfil"] { color: #c3cfea; }
+
+.botao-sair,
+.botao-menu {
+  padding: 6px 14px;
+  border: 1px solid #8496c4;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.botao-sair:hover,
+.botao-menu:hover { background: #24396f; }
+
+.botao-menu { display: none; }
+
+.menu ul {
+  display: flex;
+  gap: 4px;
+}
+
+.aba {
+  display: block;
+  padding: 9px 16px;
+  border-radius: 6px 6px 0 0;
+  color: #dbe4f8;
+  text-decoration: none;
+}
+
+.aba:hover { background: #24396f; color: #ffffff; }
+
+/* a aba aberta tem a cor do módulo e se junta à faixa do título */
+.aba[aria-current="page"] {
+  background: var(--modulo);
+  color: var(--modulo-texto);
+  font-weight: 600;
+}
+
+[data-modulo="painel"] .aba[aria-current="page"] { background: #31498a; }
+
+.faixa {
+  background: var(--modulo);
+  color: var(--modulo-texto);
+}
+
+[data-modulo="painel"] .faixa { background: #31498a; }
+
+.faixa-linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 84px;
+  padding-block: 16px;
+}
+
+.faixa h1 { font-size: 2rem; }
+
+.rodape {
+  border-top: 1px solid var(--linha);
+  color: var(--texto-suave);
+  font-size: .875rem;
+}
+
+.rodape p { padding-block: 16px; }
+
+@media screen and (max-width: 860px) {
+  .largura { padding-inline: 16px; }
+
+  .botao-menu { display: block; order: 3; }
+
+  .topo-usuario > span { display: none; }
+
+  .menu { display: none; padding-bottom: 12px; }
+
+  .menu--aberto { display: block; }
+
+  .menu ul { flex-direction: column; }
+
+  .aba { border-radius: 4px; padding-block: 12px; }
+
+  .faixa h1 { font-size: 1.625rem; }
+
+  .faixa-linha { min-height: 68px; }
+}
+
+/* O menu e os atalhos do perfil só aparecem depois que o usuário foi carregado. */
+html:not(.pronto) [data-permissao] {
+  visibility: hidden;
+}

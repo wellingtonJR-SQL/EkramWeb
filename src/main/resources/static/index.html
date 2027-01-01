@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-acesso="publico">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrar | EKRAM Web</title>
+  <meta name="description" content="Entrada do sistema EKRAM Web: clientes, fornecedores, produtos e estoque.">
+  <link rel="icon" href="img/icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/paginas.css">
+  <!-- comunicação com o servidor e usuário conectado -->
+  <script src="js/util.js"></script>
+  <script src="js/dados.js"></script>
+  <script src="js/sessao.js"></script>
+</head>
+<body class="pagina-login">
+  <main class="login">
+    <section class="login-apresentacao">
+      <p class="login-marca"><img src="img/icone.svg" alt="" width="40" height="40"> EKRAM</p>
+      <img class="login-estante" src="img/estante.svg" alt="">
+      <p class="login-frase">Clientes, fornecedores e estoque em um só lugar, sem planilhas espalhadas.</p>
+    </section>
+
+    <section class="login-entrada">
+      <h1>Entrar</h1>
+      <form id="form-login" novalidate>
+        <div class="campo">
+          <label for="login">Usuário</label>
+          <input id="login" name="login" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus>
+        </div>
+        <div class="campo">
+          <label for="senha">Senha</label>
+          <input id="senha" name="senha" type="password" autocomplete="current-password" required>
+        </div>
+        <label class="opcao"><input id="mostrar-senha" type="checkbox"> Mostrar senha</label>
+        <p class="resumo-erros" id="erro-login" role="alert" hidden></p>
+        <button class="botao botao--largo" type="submit">Entrar</button>
+      </form>
+
+      <div class="contas">
+        <h2>Contas de demonstração</h2>
+        <p>Cada perfil vê um menu diferente. Escolha um para preencher o formulário.</p>
+        <div class="contas-botoes">
+          <button type="button" data-conta="master">Master</button>
+          <button type="button" data-conta="gerente">Gerente</button>
+          <button type="button" data-conta="atendente">Atendente</button>
+          <button type="button" data-conta="financeiro">Financeiro</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/paginas/login.js"></script>
+</body>
+</html>

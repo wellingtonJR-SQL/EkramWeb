@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-acesso="clientes">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cadastrar cliente | EKRAM Web</title>
+  <meta name="description" content="Cadastro e alteração de cliente.">
+  <link rel="icon" href="img/icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/paginas.css">
+  <!-- comunicação com o servidor e usuário conectado -->
+  <script src="js/util.js"></script>
+  <script src="js/dados.js"></script>
+  <script src="js/sessao.js"></script>
+</head>
+<body data-modulo="clientes">
+  <a class="pular" href="#conteudo">Ir para o conteúdo</a>
+
+  <header class="topo">
+    <div class="topo-linha largura">
+      <a class="marca" href="painel.html"><img src="img/icone.svg" alt="" width="28" height="28"> EKRAM</a>
+      <button class="botao-menu" id="botao-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <div class="topo-usuario">
+        <span><strong data-usuario="nome"></strong> <span data-usuario="perfil"></span></span>
+        <button class="botao-sair" id="botao-sair" type="button">Sair</button>
+      </div>
+    </div>
+    <nav class="menu largura" id="menu" aria-label="Menu principal">
+      <ul>
+        <li><a class="aba aba--painel" href="painel.html">Painel</a></li>
+        <li data-permissao="clientes"><a class="aba aba--clientes" href="clientes.html" aria-current="page">Clientes</a></li>
+        <li data-permissao="fornecedores"><a class="aba aba--fornecedores" href="fornecedores.html">Fornecedores</a></li>
+        <li data-permissao="produtos"><a class="aba aba--produtos" href="produtos.html">Produtos</a></li>
+        <li data-permissao="reposicao"><a class="aba aba--reposicao" href="reposicao.html">Reposição</a></li>
+        <li data-permissao="relatorio"><a class="aba aba--relatorio" href="relatorio.html">Relatório</a></li>
+        <li data-permissao="usuarios"><a class="aba aba--usuarios" href="usuarios.html">Usuários</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="faixa">
+    <div class="faixa-linha largura">
+      <h1>Cadastrar cliente</h1>
+    </div>
+  </div>
+
+  <main class="largura" id="conteudo">
+    <form class="cadastro" novalidate>
+      <input type="hidden" name="id" value="">
+      <fieldset>
+        <legend>Dados pessoais</legend>
+        <div class="campos">
+          <div class="campo campo--12">
+            <label for="nome">Nome <span class="obrigatorio">(obrigatório)</span></label>
+            <input id="nome" name="nome" type="text" maxlength="150" autocomplete="off" required>
+          </div>
+          <div class="campo campo--6">
+            <label for="cpf">CPF <span class="obrigatorio">(obrigatório)</span></label>
+            <input id="cpf" name="cpf" type="text" inputmode="numeric" maxlength="14" data-mascara="cpf" placeholder="000.000.000-00" autocomplete="off" required>
+          </div>
+          <div class="campo campo--6">
+            <label for="rg">RG</label>
+            <input id="rg" name="rg" type="text" maxlength="20" autocomplete="off">
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Contato</legend>
+        <div class="campos">
+          <div class="campo campo--7">
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" maxlength="150" autocomplete="off">
+          </div>
+          <div class="campo campo--5">
+            <label for="telefone">Telefone</label>
+            <input id="telefone" name="telefone" type="text" inputmode="numeric" maxlength="15" data-mascara="telefone" placeholder="(11) 98765-4321" autocomplete="off">
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Endereço</legend>
+        <div class="campos">
+          <div class="campo campo--3">
+            <label for="cep">CEP</label>
+            <input id="cep" name="cep" type="text" inputmode="numeric" maxlength="9" data-mascara="cep" placeholder="01310-100" autocomplete="off">
+          </div>
+          <div class="campo campo--9">
+            <label for="logradouro">Logradouro</label>
+            <input id="logradouro" name="logradouro" type="text" maxlength="200" placeholder="Rua, número e complemento" autocomplete="off">
+          </div>
+          <div class="campo campo--5">
+            <label for="bairro">Bairro</label>
+            <input id="bairro" name="bairro" type="text" maxlength="100" autocomplete="off">
+          </div>
+          <div class="campo campo--5">
+            <label for="cidade">Cidade</label>
+            <input id="cidade" name="cidade" type="text" maxlength="100" autocomplete="off">
+          </div>
+          <div class="campo campo--2">
+            <label for="uf">UF</label>
+            <select id="uf" name="uf">
+              <option value="">Escolha</option>
+            </select>
+          </div>
+        </div>
+      </fieldset>
+
+      <p class="resumo-erros" role="alert" hidden></p>
+      <div class="acoes">
+        <button class="botao" type="submit">Cadastrar cliente</button>
+        <a class="botao botao--secundario" href="clientes.html">Cancelar</a>
+      </div>
+    </form>
+  </main>
+
+  <footer class="rodape">
+    <p class="largura">EKRAM Web. Projeto Integrador Senac, Wellington de Jesus Ribeiro.</p>
+  </footer>
+
+  <div class="avisos" id="avisos" role="status"></div>
+
+  <script src="js/validacao.js"></script>
+  <script src="js/servicos.js"></script>
+  <script src="js/interface.js"></script>
+  <script src="js/paginas/cliente-form.js"></script>
+</body>
+</html>

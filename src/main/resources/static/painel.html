@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-acesso="conectado">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel | EKRAM Web</title>
+  <meta name="description" content="Resumo dos cadastros e produtos que precisam de reposição.">
+  <link rel="icon" href="img/icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/paginas.css">
+  <!-- comunicação com o servidor e usuário conectado -->
+  <script src="js/util.js"></script>
+  <script src="js/dados.js"></script>
+  <script src="js/sessao.js"></script>
+</head>
+<body data-modulo="painel">
+  <a class="pular" href="#conteudo">Ir para o conteúdo</a>
+
+  <header class="topo">
+    <div class="topo-linha largura">
+      <a class="marca" href="painel.html"><img src="img/icone.svg" alt="" width="28" height="28"> EKRAM</a>
+      <button class="botao-menu" id="botao-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <div class="topo-usuario">
+        <span><strong data-usuario="nome"></strong> <span data-usuario="perfil"></span></span>
+        <button class="botao-sair" id="botao-sair" type="button">Sair</button>
+      </div>
+    </div>
+    <nav class="menu largura" id="menu" aria-label="Menu principal">
+      <ul>
+        <li><a class="aba aba--painel" href="painel.html" aria-current="page">Painel</a></li>
+        <li data-permissao="clientes"><a class="aba aba--clientes" href="clientes.html">Clientes</a></li>
+        <li data-permissao="fornecedores"><a class="aba aba--fornecedores" href="fornecedores.html">Fornecedores</a></li>
+        <li data-permissao="produtos"><a class="aba aba--produtos" href="produtos.html">Produtos</a></li>
+        <li data-permissao="reposicao"><a class="aba aba--reposicao" href="reposicao.html">Reposição</a></li>
+        <li data-permissao="relatorio"><a class="aba aba--relatorio" href="relatorio.html">Relatório</a></li>
+        <li data-permissao="usuarios"><a class="aba aba--usuarios" href="usuarios.html">Usuários</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="faixa">
+    <div class="faixa-linha largura">
+      <h1>Painel</h1>
+    </div>
+  </div>
+
+  <main class="largura" id="conteudo">
+    <div class="painel">
+      <section class="repor" id="repor" data-permissao="reposicao">
+        <h2 id="repor-titulo"></h2>
+        <p id="repor-texto"></p>
+        <ul class="repor-lista" id="repor-lista"></ul>
+        <p class="repor-restantes" id="repor-restantes"></p>
+        <a class="botao" id="repor-link" href="reposicao.html">Montar lista de compras</a>
+      </section>
+
+      <div class="painel-lado">
+        <ul class="modulos">
+          <li class="modulo modulo--clientes" data-permissao="clientes">
+            <span class="modulo-total" id="total-clientes">0</span>
+            <h2>Clientes</h2>
+            <p><a href="clientes.html">Ver clientes</a> <a href="cliente-form.html">Cadastrar cliente</a></p>
+          </li>
+          <li class="modulo modulo--fornecedores" data-permissao="fornecedores">
+            <span class="modulo-total" id="total-fornecedores">0</span>
+            <h2>Fornecedores</h2>
+            <p><a href="fornecedores.html">Ver fornecedores</a> <a href="fornecedor-form.html">Cadastrar fornecedor</a></p>
+          </li>
+          <li class="modulo modulo--produtos" data-permissao="produtos">
+            <span class="modulo-total" id="total-produtos">0</span>
+            <h2>Produtos</h2>
+            <p><a href="produtos.html">Ver produtos</a> <a href="produto-form.html">Cadastrar produto</a></p>
+          </li>
+        </ul>
+
+        <section class="valor-estoque" data-permissao="relatorio">
+          <h2>Valor em estoque</h2>
+          <p class="valor-estoque-total" id="valor-estoque"></p>
+          <a href="relatorio.html">Ver relatório</a>
+        </section>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="rodape">
+    <p class="largura">EKRAM Web. Projeto Integrador Senac, Wellington de Jesus Ribeiro.</p>
+  </footer>
+
+  <div class="avisos" id="avisos" role="status"></div>
+
+  <script src="js/validacao.js"></script>
+  <script src="js/servicos.js"></script>
+  <script src="js/interface.js"></script>
+  <script src="js/paginas/painel.js"></script>
+</body>
+</html>

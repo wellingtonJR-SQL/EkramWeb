@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-acesso="relatorio">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relatório de estoque | EKRAM Web</title>
+  <meta name="description" content="Valor do estoque por categoria, fornecedor e produto.">
+  <link rel="icon" href="img/icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/paginas.css">
+  <!-- comunicação com o servidor e usuário conectado -->
+  <script src="js/util.js"></script>
+  <script src="js/dados.js"></script>
+  <script src="js/sessao.js"></script>
+</head>
+<body data-modulo="relatorio">
+  <a class="pular" href="#conteudo">Ir para o conteúdo</a>
+
+  <header class="topo">
+    <div class="topo-linha largura">
+      <a class="marca" href="painel.html"><img src="img/icone.svg" alt="" width="28" height="28"> EKRAM</a>
+      <button class="botao-menu" id="botao-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <div class="topo-usuario">
+        <span><strong data-usuario="nome"></strong> <span data-usuario="perfil"></span></span>
+        <button class="botao-sair" id="botao-sair" type="button">Sair</button>
+      </div>
+    </div>
+    <nav class="menu largura" id="menu" aria-label="Menu principal">
+      <ul>
+        <li><a class="aba aba--painel" href="painel.html">Painel</a></li>
+        <li data-permissao="clientes"><a class="aba aba--clientes" href="clientes.html">Clientes</a></li>
+        <li data-permissao="fornecedores"><a class="aba aba--fornecedores" href="fornecedores.html">Fornecedores</a></li>
+        <li data-permissao="produtos"><a class="aba aba--produtos" href="produtos.html">Produtos</a></li>
+        <li data-permissao="reposicao"><a class="aba aba--reposicao" href="reposicao.html">Reposição</a></li>
+        <li data-permissao="relatorio"><a class="aba aba--relatorio" href="relatorio.html" aria-current="page">Relatório</a></li>
+        <li data-permissao="usuarios"><a class="aba aba--usuarios" href="usuarios.html">Usuários</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="faixa">
+    <div class="faixa-linha largura">
+      <h1>Relatório de estoque</h1>
+    </div>
+  </div>
+
+  <main class="largura" id="conteudo">
+    <form class="filtros" id="form-relatorio">
+      <div class="campo">
+        <label for="categoria">Categoria</label>
+        <select id="categoria" name="categoria">
+          <option value="">Todas</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label for="fornecedor">Fornecedor</label>
+        <select id="fornecedor" name="fornecedor">
+          <option value="">Todos</option>
+        </select>
+      </div>
+      <div class="acoes acoes-lista">
+        <button class="botao" id="imprimir" type="button">Imprimir</button>
+        <button class="botao botao--secundario" id="baixar-csv" type="button">Baixar para Excel</button>
+      </div>
+    </form>
+
+    <div id="conteudo-relatorio">
+      <section class="total-relatorio" aria-live="polite">
+        <h2>Valor total em estoque</h2>
+        <p class="total-relatorio-valor" id="total-valor"></p>
+        <p id="total-itens"></p>
+      </section>
+
+      <div class="graficos">
+        <section>
+          <h2>Por categoria</h2>
+          <ul class="barras" id="por-categoria"></ul>
+        </section>
+        <section>
+          <h2>Por fornecedor</h2>
+          <ul class="barras" id="por-fornecedor"></ul>
+        </section>
+      </div>
+
+      <h2>Produtos, do maior para o menor valor</h2>
+      <table class="tabela" id="tabela-relatorio">
+        <thead>
+          <tr>
+            <th scope="col">Produto</th>
+            <th scope="col">Categoria</th>
+            <th scope="col" class="coluna-numero">Quantidade</th>
+            <th scope="col" class="coluna-numero">Valor unitário</th>
+            <th scope="col" class="coluna-numero">Valor em estoque</th>
+            <th scope="col" class="coluna-numero">Do total</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="vazio" id="relatorio-vazio" hidden>Nenhum produto com estes filtros.</p>
+    <p class="emissao" id="emissao"></p>
+  </main>
+
+  <footer class="rodape">
+    <p class="largura">EKRAM Web. Projeto Integrador Senac, Wellington de Jesus Ribeiro.</p>
+  </footer>
+
+  <div class="avisos" id="avisos" role="status"></div>
+
+  <script src="js/validacao.js"></script>
+  <script src="js/servicos.js"></script>
+  <script src="js/interface.js"></script>
+  <script src="js/paginas/relatorio.js"></script>
+</body>
+</html>
