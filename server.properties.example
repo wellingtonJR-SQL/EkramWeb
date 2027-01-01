@@ -1,0 +1,21 @@
+# =====================================================================
+#  EKRAM Web - bloco [server]: conexão com o banco de dados MySQL
+#
+#  1. Copie este arquivo para "server.properties" (mesma pasta)
+#  2. Preencha usuário e senha do SEU MySQL
+#  3. server.properties está no .gitignore: suas senhas NÃO vão para o GitHub
+#
+#  O banco e as tabelas são criados na primeira execução.
+#
+#  Variáveis de ambiente têm prioridade sobre este arquivo:
+#  EKRAM_DB_HOST, EKRAM_DB_PORTA, EKRAM_DB_BANCO, EKRAM_DB_USUARIO,
+#  EKRAM_DB_SENHA, EKRAM_DB_PARAMETROS
+# =====================================================================
+
+# ---------------------------- [server] -------------------------------
+server.host=localhost
+server.porta=3306
+server.banco=ekram_web
+server.usuario=root
+server.senha=
+server.parametros=createDatabaseIfNotExist=true&useSSL=false&connectionTimeZone=America/Sao_Paulo&allowPublicKeyRetrieval=true

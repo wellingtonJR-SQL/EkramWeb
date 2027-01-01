@@ -1,0 +1,8 @@
+# Senhas do banco (bloco [server]) - nunca versionar
+server.properties
+
+# Compilação e arquivos locais
+target/
+nbproject/private/
+nb-configuration.xml
+*.log
